@@ -1,0 +1,15 @@
+<header class="pc-header">
+  <div class="header-wrapper">
+    <div class="pc-mob-drp">
+      <app-nav-left [navCollapsed]="navCollapsed" (NavCollapse)="navCollapse()" (NavCollapsedMob)="navCollapseMob()"></app-nav-left>
+    </div>
+    <div class="d-flex align-items-center">
+      <a class="navbar-brand d-flex align-items-center" routerLink="/dashboard" aria-label="Inicio">
+        <img src="assets/images/fraud-scope-logo.png" alt="FRAUD SCOPE" style="height:70px" />
+      </a>
+    </div>
+    <div>
+      <app-nav-right />
+    </div>
+  </div>
+</header>

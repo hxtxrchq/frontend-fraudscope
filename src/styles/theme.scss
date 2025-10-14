@@ -1,0 +1,150 @@
+// Theme overrides - must load BEFORE Bootstrap/Mantis core so variables and CSS vars take effect
+// SASS variables (for projects that compile Bootstrap via Sass)
+$primary:  #D32F2F;
+$danger:   #C62828;
+$success:  #2E7D32;
+$warning:  #F9A825;
+$info:     #0277BD;
+$secondary:#6C757D;
+
+/* CSS Custom Properties (fallback / runtime) */
+:root{
+  --brand-primary: #D32F2F;
+  --brand-primary-600:#C62828;
+  --brand-primary-100:#FFEBEE;
+
+  --bs-primary:#D32F2F;
+  --bs-primary-rgb:211,47,47;
+  --bs-link-color:var(--bs-primary);
+  --bs-link-hover-color:#C62828;
+}
+
+/* Make primary visuals use the brand color by default */
+.text-primary{ color: var(--bs-primary) !important; }
+a, a.link-primary, .link-primary{ color: var(--bs-primary) !important; }
+a:hover, a.link-primary:hover, .link-primary:hover{ color: #C62828 !important; }
+
+/* Buttons */
+.btn-primary{
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: #fff !important;
+}
+.btn-primary:hover{
+  background-color: #C62828 !important;
+  border-color: #C62828 !important;
+}
+
+/* Outline primary (make outlines red by default) */
+.btn-outline-primary{
+  color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+}
+.btn-outline-primary:hover{
+  color: #fff !important;
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+}
+
+/* Form focus / checked */
+.form-control:focus{ border-color: var(--bs-primary) !important; box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .12) !important; }
+.form-check-input:checked{ background-color: var(--bs-primary) !important; border-color: var(--bs-primary) !important; }
+
+/* Nav / tabs / pills / list / pagination active states */
+.nav-pills .nav-link.active,
+.nav-tabs .nav-link.active,
+.list-group-item.active,
+.page-item.active .page-link{
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: #fff !important;
+}
+
+/* Sidebar active (common selectors used in the theme) */
+.pc-sidebar .pc-link.active,
+.sidebar .nav .nav-link.active,
+.sidebar .menu .menu-item.active > a{
+  color: var(--bs-primary) !important;
+  background-color: color-mix(in srgb, var(--brand-primary) 12%, transparent) !important;
+  border-radius: .5rem;
+}
+
+/* Ensure the active sidebar left indicator (some themes use ::before) */
+.pc-sidebar .pc-link.active,
+.sidebar .nav .nav-link.active,
+.sidebar .menu .menu-item.active > a{
+  position: relative !important;
+}
+.pc-sidebar .pc-link.active::before,
+.sidebar .nav .nav-link.active::before,
+.sidebar .menu .menu-item.active > a::before{
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important; top: 0 !important; bottom: 0 !important;
+  width: 3px !important;
+  background: var(--bs-primary) !important;
+  border-radius: 0 4px 4px 0 !important;
+}
+
+/* Stronger btn-primary states and focus */
+.btn-primary, .btn.btn-primary{
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: #fff !important;
+}
+.btn-primary:hover, .btn.btn-primary:hover{
+  background-color: #C62828 !important;
+  border-color: #C62828 !important;
+}
+.btn-primary:focus, .btn-primary.focus, .btn.btn-primary:focus, .btn.btn-primary.focus{
+  box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25) !important;
+}
+.btn-primary:active, .btn.btn-primary:active{
+  background-color: #C62828 !important;
+  border-color: #C62828 !important;
+}
+
+/* Links primary (ensure normal state uses brand) */
+a, a.link-primary, .link-primary{ color: var(--bs-primary) !important; }
+a:hover, a.link-primary:hover, .link-primary:hover{ color: #C62828 !important; }
+
+/* Nav tabs/pills higher specificity */
+.nav-pills .nav-link.active,
+.nav-tabs .nav-link.active{
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: #fff !important;
+}
+
+/* Utility fallback for any blue hex left in CSS: override common bootstrap link color uses */
+.text-info, .bg-info, .link-info, .btn-info, .badge-info{ color: var(--bs-primary) !important; background-color: transparent !important; border-color: var(--bs-primary) !important; }
+
+/* Generic background-primary utility */
+.bg-primary{ background-color: var(--bs-primary) !important; color: #fff !important; }
+
+/* Ensure components that rely on .text-primary follow brand */
+.card .text-primary, .dashboard-card .text-primary{ color: var(--bs-primary) !important; }
+
+/* Estado indicador (dot + text) */
+.estado-indicador{ display: inline-flex; align-items: center; gap: .375rem; }
+.estado-indicador .dot{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--brand-secondary, #6c757d); }
+.estado-indicador.ok .dot{ background-color: #2E7D32; }
+.estado-indicador.bad .dot{ background-color: #C62828; }
+.estado-indicador .ms-1{ margin-left: .25rem; }
+
+/* Force some stubborn primary-blue classes to use brand primary */
+.text-info, .bg-info, .link-info, .btn-info{ color: var(--bs-primary) !important; background-color: transparent !important; border-color: var(--bs-primary) !important; }
+
+/* Buttons outline variants that could remain blue in some themes */
+.btn-outline-info{ color: var(--bs-primary) !important; border-color: var(--bs-primary) !important; }
+.btn-outline-info:hover{ background-color: var(--bs-primary) !important; color: #fff !important; }
+
+/* Small utilities */
+.border-primary{ border-color: var(--bs-primary) !important; }
+.bg-light-primary{ background-color: color-mix(in srgb, var(--brand-primary) 8%, #fff) !important; }
+
+/* Links inside auth pages should use brand */
+.auth-card a.text-primary{ color: var(--bs-primary) !important; }
+
+/* If any third-party prebuilt theme remains, make sure overrides apply */
+*:where(.btn-primary, .text-primary, a){ transition: color .12s ease, background-color .12s ease; }

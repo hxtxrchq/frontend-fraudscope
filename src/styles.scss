@@ -1,0 +1,65 @@
+/**======================================================================
+=========================================================================
+Template Name: MAntis Angular - Angular Admin Template
+Author: codedThemes
+Support: https://codedthemes.support-hub.io/
+File: style.css
+=========================================================================
+=================================================================================== */
+
+@import 'styles/theme';
+
+// main framework
+// Theme color overrides (red palette) - legacy SASS variables kept for compatibility
+$primary: #D32F2F !default;
+$danger:  #C62828 !default;
+$success: #2E7D32 !default;
+$warning: #F9A825 !default;
+$info:    #0277BD !default;
+$secondary: #6C757D !default;
+
+// CSS variables fallback kept in theme.scss
+
+@import 'node_modules/bootstrap/scss/functions';
+@import 'node_modules/bootstrap/scss/variables';
+@import 'node_modules/bootstrap/scss/variables-dark';
+
+@import 'scss/settings/color-variables';
+@import 'scss/settings/theme-variables';
+@import 'scss/settings/bootstrap-variables';
+
+// bootstrap import
+@import 'scss/bootstrap/bootstrap.scss';
+
+@import 'node_modules/bootstrap/scss/utilities';
+@import 'node_modules/bootstrap/scss/utilities/api';
+
+// main framework
+@import 'scss/themes/generic.scss';
+@import 'scss/themes/general.scss';
+
+@import 'scss/themes/components/components.scss';
+
+// theme
+@import 'scss/themes/layouts/menu/sidebar.scss';
+@import 'scss/themes/layouts/navbar/navbar.scss';
+@import 'scss/themes/layouts/pc-common.scss';
+@import 'scss/themes/layouts/breadcrumb/breadcrumb.scss';
+@import 'scss/themes/layouts/footer/footer.scss';
+
+@import 'scss/themes/preset-style.scss';
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Estado indicador: pequeño punto junto al texto para mostrar estado de transacción */
+.estado-indicador { display: inline-flex; align-items: center; gap: .375rem; }
+.estado-indicador .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--brand-secondary, #6c757d); }
+.estado-indicador.ok .dot { background-color: #2E7D32; }
+.estado-indicador.bad .dot { background-color: #C62828; }
+.estado-indicador .ms-1 { margin-left: .25rem; }
+
+/* Primary button and focus rules to enforce red theme */
+.btn-primary { background-color: $primary !important; border-color: $primary !important; }
+.btn-primary:hover { background-color: $danger !important; border-color: $danger !important; }
+.form-control:focus { border-color: $primary !important; box-shadow: 0 0 0 .2rem rgba(211,47,47,.12); }
